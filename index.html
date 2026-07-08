@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bassant Magdy | Premium Motion Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================ */
+        /* ===== RESET & BASE ===== */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0B0A0C;
+            color: #F9F6F0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ============================================ */
+        /* ===== CUSTOM CURSOR ===== */
+        /* ============================================ */
+        #custom-cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #FF5E7E;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transition: all 0.1s ease;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 30px rgba(255, 94, 126, 0.3);
+        }
+
+        #custom-cursor .dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            background: #FF5E7E;
+            border-radius: 50%;
+        }
+
+        /* ============================================ */
+        /* ===== CANVAS BACKGROUND ===== */
+        /* ============================================ */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ============================================ */
+        /* ===== FLOATING SHAPES ===== */
+        /* ============================================ */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: #FF5E7E;
+            top: 10%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: #A78BFA;
+            bottom: 10%;
+            right: -5%;
+            animation-delay: -5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            background: #F472B6;
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        .shape:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            background: #FF8A9B;
+            bottom: 30%;
+            left: 10%;
+            animation-delay: -15s;
+            border-radius: 30% 70% 50% 50% / 30% 30% 70% 70%;
+        }
+
+        .shape:nth-child(5) {
+            width: 180px;
+            height: 180px;
+            background: #C4B5FD;
+            top: 20%;
+            right: 10%;
+            animation-delay: -7s;
+            border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+        }
+
+        @keyframes floatShape {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(50px, -50px) rotate(90deg) scale(1.1);
+            }
+            50% {
+                transform: translate(-30px, 30px) rotate(180deg) scale(0.9);
+            }
+            75% {
+                transform: translate(40px, 20px) rotate(270deg) scale(1.05);
+            }
+        }
+
+        /* ============================================ */
+        /* ===== CONTAINER ===== */
+        /* ============================================ */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================ */
+        /* ===== HEADER ===== */
+        /* ============================================ */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 10;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            letter-spacing: 4px;
+            color: #F9F6F0;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #FF5E7E, #A78BFA);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .logo:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .logo span {
+            color: #FF5E7E;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #FF5E7E, #A78BFA);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a.active::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #FF5E7E;
+        }
+
+        /* ============================================ */
+/* ===== SOCIAL QR CODES - LARGER ===== */
+/* ============================================ */
+.social-qr-section {
+    padding: 30px 0 50px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.qr-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.qr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 30px 28px;
+    background: rgba(26, 24, 27, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-width: 190px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease forwards;
+    backdrop-filter: blur(10px);
+}
+
+.qr-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+.qr-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.qr-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    border-color: rgba(255, 94, 126, 0.25);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 60px rgba(255, 94, 126, 0.06);
+}
+
+.qr-card:active {
+    transform: scale(0.96);
+}
+
+.qr-code-box {
+    width: 150px;
+    height: 150px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    background: #0B0A0C;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.4s ease;
+}
+
+.qr-card:hover .qr-code-box {
+    border-color: rgba(255, 94, 126, 0.25);
+    box-shadow: 0 0 50px rgba(255, 94, 126, 0.08);
+}
+
+.qr-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+    transition: transform 0.6s ease;
+}
+
+.qr-card:hover .qr-image {
+    transform: scale(1.08);
+}
+
+.qr-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 94, 126, 0.12);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.qr-card:hover .qr-overlay {
+    opacity: 1;
+}
+
+.qr-overlay span {
+    font-size: 48px;
+    animation: pulseIcon 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseIcon {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.qr-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    margin-top: 4px;
+}
+
+.qr-card:hover .qr-label {
+    color: #FF5E7E;
+}
+
+.qr-handle {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.qr-card:hover .qr-handle {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== Instagram specific ===== */
+.qr-card:nth-child(1) .qr-code-box {
+    border-color: rgba(225, 48, 108, 0.15);
+}
+
+.qr-card:nth-child(1):hover .qr-code-box {
+    border-color: #E1306C;
+    box-shadow: 0 0 50px rgba(225, 48, 108, 0.15);
+}
+
+/* ===== TikTok specific ===== */
+.qr-card:nth-child(2) .qr-code-box {
+    border-color: rgba(0, 242, 234, 0.1);
+}
+
+.qr-card:nth-child(2):hover .qr-code-box {
+    border-color: #00f2ea;
+    box-shadow: 0 0 50px rgba(0, 242, 234, 0.15);
+}
+
+/* ============================================ */
+/* ===== RESPONSIVE ===== */
+/* ============================================ */
+@media (max-width: 768px) {
+    .social-qr-section {
+        padding: 20px 0 30px 0;
+    }
+
+    .qr-container {
+        gap: 20px;
+    }
+
+    .qr-card {
+        padding: 16px 18px 20px;
+        min-width: 140px;
+        flex: 1;
+        max-width: 180px;
+        border-radius: 16px;
+    }
+
+    .qr-code-box {
+        width: 110px;
+        height: 110px;
+    }
+
+    .qr-overlay span {
+        font-size: 32px;
+    }
+
+    .qr-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .qr-handle {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .qr-container {
+        gap: 14px;
+    }
+
+    .qr-card {
+        padding: 12px 14px 16px;
+        min-width: 100px;
+        max-width: 150px;
+        border-radius: 14px;
+    }
+
+    .qr-code-box {
+        width: 85px;
+        height: 85px;
+        border-radius: 12px;
+    }
+
+    .qr-overlay span {
+        font-size: 24px;
+    }
+
+    .qr-image {
+        padding: 6px;
+    }
+
+    .qr-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .qr-handle {
+        font-size: 9px;
+    }
+}
+
+        /* ============================================ */
+        /* ===== HERO ===== */
+        /* ============================================ */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 70vh;
+            padding: 40px 0 80px 0;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            background: rgba(255, 94, 126, 0.1);
+            border: 1px solid rgba(255, 94, 126, 0.15);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #FF5E7E;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 94, 126, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero-title .highlight {
+            color: #FF5E7E;
+            position: relative;
+        }
+
+        .hero-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #FF5E7E, #A78BFA);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: right;
+            animation: underlineGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes underlineGlow {
+            0%, 100% {
+                transform: scaleX(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scaleX(1);
+                opacity: 1;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 5px;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            position: relative;
+        }
+
+        .hero-subtitle::after {
+            content: '|';
+            color: #FF5E7E;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .btn-primary {
+            padding: 16px 48px;
+            background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+            border: none;
+            border-radius: 100px;
+            color: #0B0A0C;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 40px rgba(255, 94, 126, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(45deg) translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            transform: rotate(45deg) translateX(100%);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 0 60px rgba(255, 94, 126, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 16px 48px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            color: #F9F6F0;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 94, 126, 0.08);
+            border-color: #FF5E7E;
+            color: #FF5E7E;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 94, 126, 0.1);
+        }
+
+        /* ===== Hero Stats ===== */
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 48px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            right: -24px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item:last-child::after {
+            display: none;
+        }
+
+        .stat-item .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            font-weight: 400;
+            color: #FF5E7E;
+            display: inline-block;
+        }
+
+        .stat-item .stat-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* ===== Hero Visual ===== */
+        .hero-visual {
+            flex-shrink: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-visual .phone-mockup {
+            width: 240px;
+            height: 480px;
+            background: #1A181B;
+            border-radius: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.06);
+            padding: 14px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 94, 126, 0.05);
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .hero-visual .phone-mockup:hover {
+            transform: rotate(-5deg) scale(1.03);
+            border-color: rgba(255, 94, 126, 0.2);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 80px rgba(255, 94, 126, 0.1);
+        }
+
+        .hero-visual .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+        }
+
+        .hero-visual .phone-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-visual .phone-mockup:hover .phone-screen img {
+            transform: scale(1.05);
+        }
+
+        .hero-visual .phone-notch {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 16px;
+            background: #0B0A0C;
+            border-radius: 12px;
+            z-index: 2;
+        }
+
+        .hero-visual .phone-glow {
+            position: absolute;
+            inset: -3px;
+            border-radius: 42px;
+            background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+            filter: blur(20px);
+        }
+
+        .hero-visual .phone-mockup:hover .phone-glow {
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* ============================================ */
+        /* ===== WORK SECTION ===== */
+        /* ============================================ */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            font-weight: 400;
+            margin-bottom: 40px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title span {
+            color: #FF5E7E;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+/* ============================================ */
+/* ===== BENTO ITEMS - FIXED SIZE ===== */
+/* ============================================ */
+
+.bento-item {
+    background: #1A181B;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* ===== IMPORTANT: Fixed sizes ===== */
+.item-1 {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    min-height: 420px;
+    max-height: 420px;
+    width: 100%;
+}
+
+.item-2 {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    min-height: 200px;
+    max-height: 200px;
+    width: 100%;
+}
+
+.item-3 {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+    min-height: 200px;
+    max-height: 200px;
+    width: 100%;
+}
+
+.item-4 {
+    grid-column: 2 / 4;
+    grid-row: 2 / 3;
+    min-height: 200px;
+    max-height: 200px;
+    width: 100%;
+}
+
+/* ===== FIX: Video fills the item completely ===== */
+.bento-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* دي أهم حاجة - بتخلي الفيديو يغطي المساحة كاملة */
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* ===== FIX: Make sure items don't change size ===== */
+.bento-item {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.bento-item:hover video {
+    transform: scale(1.05);
+}
+
+/* ===== FIX: Overlay stays in place ===== */
+.bento-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11, 10, 12, 0.9) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    pointer-events: none;
+}
+
+.bento-item:hover .overlay {
+    opacity: 1;
+}
+
+/* ===== Play button stays centered ===== */
+.bento-item .play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 94, 126, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #0B0A0C;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 60px rgba(255, 94, 126, 0.3);
+    pointer-events: none;
+}
+
+.bento-item:hover .play-btn {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+        .bento-item .tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(255, 94, 126, 0.15);
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #FF5E7E;
+            margin-bottom: 6px;
+            transform: translateY(10px);
+            transition: transform 0.4s ease;
+        }
+
+        .bento-item:hover .tag {
+            transform: translateY(0);
+        }
+
+        .bento-item .item-title {
+            font-size: 16px;
+            font-weight: 600;
+            transform: translateY(10px);
+            transition: transform 0.4s ease 0.05s;
+        }
+
+        .bento-item:hover .item-title {
+            transform: translateY(0);
+        }
+
+        .bento-item .item-sub {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            transform: translateY(10px);
+            transition: transform 0.4s ease 0.1s;
+        }
+
+        .bento-item:hover .item-sub {
+            transform: translateY(0);
+        }
+
+        .item-1 {
+            grid-column: 1 / 2;
+            grid-row: 1 / 3;
+            min-height: 420px;
+        }
+
+        .item-2 {
+            grid-column: 2 / 3;
+            grid-row: 1 / 2;
+            min-height: 200px;
+        }
+
+        .item-3 {
+            grid-column: 3 / 4;
+            grid-row: 1 / 2;
+            min-height: 200px;
+        }
+
+        .item-4 {
+            grid-column: 2 / 4;
+            grid-row: 2 / 3;
+            min-height: 200px;
+        }
+
+        /* ============================================ */
+        /* ===== TOOLS ===== */
+        /* ============================================ */
+        .tools {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 60px;
+        }
+
+        .tool {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .tool:nth-child(1) { animation-delay: 0.1s; }
+        .tool:nth-child(2) { animation-delay: 0.2s; }
+        .tool:nth-child(3) { animation-delay: 0.3s; }
+        .tool:nth-child(4) { animation-delay: 0.4s; }
+        .tool:nth-child(5) { animation-delay: 0.5s; }
+
+        .tool .icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .tool .icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+            filter: blur(10px);
+        }
+
+        .tool:hover .icon {
+            background: rgba(255, 94, 126, 0.1);
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        .tool:hover .icon::after {
+            opacity: 0.3;
+        }
+
+        .tool:hover {
+            color: #FF5E7E;
+        }
+
+        /* ============================================ */
+        /* ===== CTA ===== */
+        /* ============================================ */
+        .cta {
+            text-align: center;
+            padding: 60px 0 40px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .cta h2 span {
+            color: #FF5E7E;
+            position: relative;
+        }
+
+        .cta h2 span::before {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #FF5E7E, #A78BFA);
+            border-radius: 2px;
+            animation: underlineGlow 2s ease-in-out infinite;
+        }
+
+        .cta p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-bottom: 32px;
+        }
+
+        /* ============================================ */
+        /* ===== MODAL ===== */
+        /* ============================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(20px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 40px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            background: #0B0A0C;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: modalPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8), 0 0 80px rgba(255, 94, 126, 0.05);
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .modal-content video {
+            width: 100%;
+            max-height: 80vh;
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #F9F6F0;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 94, 126, 0.2);
+            transform: rotate(90deg);
+            border-color: #FF5E7E;
+        }
+
+        .modal-info {
+            padding: 24px 30px;
+        }
+
+        .modal-info .modal-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(255, 94, 126, 0.15);
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #FF5E7E;
+            margin-bottom: 4px;
+        }
+
+        .modal-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 400;
+        }
+
+        .modal-info p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ============================================ */
+        /* ===== ANIMATIONS ===== */
+        /* ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================ */
+        /* ===== SCROLLBAR ===== */
+        /* ============================================ */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0A0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+            border-radius: 4px;
+        }
+
+        /* ============================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ============================================ */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                min-height: auto;
+            }
+
+            .hero-title {
+                font-size: 52px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .stat-item::after {
+                display: none;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .item-1 {
+                grid-column: 1 / 3;
+                grid-row: 1 / 2;
+                min-height: 300px;
+            }
+
+            .item-2 {
+                grid-column: 1 / 2;
+                grid-row: 2 / 3;
+            }
+
+            .item-3 {
+                grid-column: 2 / 3;
+                grid-row: 2 / 3;
+            }
+
+            .item-4 {
+                grid-column: 1 / 3;
+                grid-row: 3 / 4;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #custom-cursor {
+                display: none;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 16px;
+                font-size: 12px;
+            }
+
+            .hero-title {
+                font-size: 38px;
+            }
+
+            .hero-subtitle {
+                font-size: 14px;
+            }
+
+            .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+
+            .stat-item .stat-number {
+                font-size: 28px;
+            }
+
+            .hero-visual .phone-mockup {
+                width: 180px;
+                height: 360px;
+            }
+
+            .qr-container {
+                gap: 16px;
+            }
+
+            .qr-card {
+                padding: 12px 16px 16px;
+                min-width: 100px;
+                flex: 1;
+                max-width: 160px;
+            }
+
+            .qr-code-box {
+                width: 80px;
+                height: 80px;
+            }
+
+            .qr-overlay span {
+                font-size: 24px;
+            }
+
+            .qr-label {
+                font-size: 10px;
+            }
+
+            .qr-handle {
+                font-size: 10px;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .item-1,
+            .item-2,
+            .item-3,
+            .item-4 {
+                grid-column: 1 / 2;
+                min-height: 180px;
+            }
+
+            .item-1 {
+                grid-row: 1 / 2;
+                min-height: 240px;
+            }
+
+            .item-2 {
+                grid-row: 2 / 3;
+            }
+
+            .item-3 {
+                grid-row: 3 / 4;
+            }
+
+            .item-4 {
+                grid-row: 4 / 5;
+            }
+
+            .tools {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .cta h2 {
+                font-size: 30px;
+            }
+
+            .modal-overlay {
+                padding: 16px;
+            }
+
+            .modal-info h3 {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 12px 28px;
+                font-size: 12px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-visual .phone-mockup {
+                width: 140px;
+                height: 280px;
+                padding: 10px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .cta h2 {
+                font-size: 24px;
+            }
+
+            .qr-container {
+                gap: 12px;
+            }
+
+            .qr-card {
+                padding: 10px 12px 14px;
+                min-width: 80px;
+                max-width: 130px;
+            }
+
+            .qr-code-box {
+                width: 65px;
+                height: 65px;
+            }
+
+            .qr-overlay span {
+                font-size: 20px;
+            }
+
+            .qr-label {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .qr-handle {
+                font-size: 9px;
+            }
+        }
+
+        /* ============================================ */
+/* ===== QR MODAL ===== */
+/* ============================================ */
+/* ===== QR MODAL - Cursor visible ===== */
+.qr-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(25px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 40px;
+    cursor: default; /* الكيرسر يظهر جوة المودال */
+}
+
+.qr-modal-overlay.active {
+    display: flex;
+}
+
+.qr-modal-content {
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+    background: linear-gradient(145deg, #1A181B, #0B0A0C);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    animation: qrModalPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8), 0 0 80px rgba(255, 94, 126, 0.05);
+    cursor: default; /* الكيرسر يظهر جوة المودال */
+}
+
+.qr-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 48px;
+    background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+    border: none;
+    border-radius: 100px;
+    color: #0B0A0C;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 40px rgba(255, 94, 126, 0.15);
+    cursor: pointer; /* الكيرسر يبقى pointer عالزر */
+}
+
+.qr-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 20px;
+    cursor: pointer; /* الكيرسر يبقى pointer عالزر */
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.qr-modal-close:hover {
+    background: rgba(255, 94, 126, 0.15);
+    color: #FF5E7E;
+    transform: rotate(90deg);
+    border-color: #FF5E7E;
+}
+
+.qr-modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 40px 45px;
+    text-align: center;
+}
+
+.qr-modal-image-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0B0A0C;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.4s ease;
+}
+
+.qr-modal-image-wrapper:hover {
+    border-color: rgba(255, 94, 126, 0.2);
+}
+
+.qr-modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 20px;
+    transition: transform 0.5s ease;
+}
+
+.qr-modal-image-wrapper:hover .qr-modal-image {
+    transform: scale(1.05);
+}
+
+.qr-modal-glow {
+    position: absolute;
+    inset: -20px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+    opacity: 0;
+    filter: blur(40px);
+    transition: opacity 0.5s ease;
+    z-index: -1;
+}
+
+.qr-modal-image-wrapper:hover .qr-modal-glow {
+    opacity: 0.15;
+}
+
+.qr-modal-platform {
+    display: inline-block;
+    padding: 6px 20px;
+    background: rgba(255, 94, 126, 0.1);
+    border: 1px solid rgba(255, 94, 126, 0.15);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #FF5E7E;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.qr-modal-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #F9F6F0;
+    margin-bottom: 6px;
+}
+
+.qr-modal-info p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+.qr-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 48px;
+    background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+    border: none;
+    border-radius: 100px;
+    color: #0B0A0C;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 40px rgba(255, 94, 126, 0.15);
+}
+
+.qr-modal-btn:hover {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 0 60px rgba(255, 94, 126, 0.3);
+}
+
+/* ============================================ */
+/* ===== QR MODAL - RESPONSIVE ===== */
+/* ============================================ */
+
+/* ===== تابلت / شاشات صغيرة (768px - 1023px) ===== */
+@media (max-width: 1023px) {
+    .qr-modal-overlay {
+        padding: 30px;
+    }
+
+    .qr-modal-body {
+        padding: 35px 30px 35px;
+    }
+
+    .qr-modal-image-wrapper {
+        width: 240px;
+        height: 240px;
+    }
+
+    .qr-modal-image {
+        padding: 16px;
+    }
+
+    .qr-modal-info h3 {
+        font-size: 24px;
+    }
+
+    .qr-modal-info p {
+        font-size: 14px;
+    }
+
+    .qr-modal-btn {
+        padding: 14px 36px;
+        font-size: 14px;
+    }
+}
+
+/* ===== موبايل كبير (480px - 767px) ===== */
+@media (max-width: 767px) {
+    .qr-modal-overlay {
+        padding: 16px;
+        align-items: flex-end;
+    }
+
+    .qr-modal-content {
+        border-radius: 20px 20px 0 0;
+        animation: qrModalSlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes qrModalSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .qr-modal-body {
+        padding: 30px 20px 30px;
+    }
+
+    .qr-modal-image-wrapper {
+        width: 200px;
+        height: 200px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+    }
+
+    .qr-modal-image {
+        padding: 14px;
+    }
+
+    .qr-modal-glow {
+        filter: blur(30px);
+    }
+
+    .qr-modal-platform {
+        font-size: 11px;
+        padding: 5px 16px;
+        letter-spacing: 1.5px;
+    }
+
+    .qr-modal-info h3 {
+        font-size: 20px;
+    }
+
+    .qr-modal-info p {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .qr-modal-btn {
+        padding: 14px 32px;
+        font-size: 13px;
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .qr-modal-close {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+}
+
+/* ===== موبايل صغير (تحت 480px) ===== */
+@media (max-width: 479px) {
+    .qr-modal-overlay {
+        padding: 12px;
+    }
+
+    .qr-modal-content {
+        border-radius: 18px 18px 0 0;
+    }
+
+    .qr-modal-body {
+        padding: 24px 16px 24px;
+    }
+
+    .qr-modal-image-wrapper {
+        width: 160px;
+        height: 160px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+    }
+
+    .qr-modal-image {
+        padding: 10px;
+    }
+
+    .qr-modal-platform {
+        font-size: 10px;
+        padding: 4px 14px;
+        letter-spacing: 1px;
+    }
+
+    .qr-modal-info h3 {
+        font-size: 17px;
+    }
+
+    .qr-modal-info p {
+        font-size: 12px;
+        margin-bottom: 16px;
+    }
+
+    .qr-modal-btn {
+        padding: 12px 24px;
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .qr-modal-close {
+        top: 10px;
+        right: 10px;
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+}
+
+/* ===== موبايل صغير جداً (تحت 360px) ===== */
+@media (max-width: 359px) {
+    .qr-modal-overlay {
+        padding: 8px;
+    }
+
+    .qr-modal-content {
+        border-radius: 14px 14px 0 0;
+    }
+
+    .qr-modal-body {
+        padding: 20px 12px 20px;
+    }
+
+    .qr-modal-image-wrapper {
+        width: 130px;
+        height: 130px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+
+    .qr-modal-image {
+        padding: 8px;
+    }
+
+    .qr-modal-platform {
+        font-size: 9px;
+        padding: 3px 12px;
+        letter-spacing: 0.5px;
+    }
+
+    .qr-modal-info h3 {
+        font-size: 15px;
+    }
+
+    .qr-modal-info p {
+        font-size: 11px;
+        margin-bottom: 12px;
+    }
+
+    .qr-modal-btn {
+        padding: 10px 18px;
+        font-size: 11px;
+        gap: 4px;
+        border-radius: 60px;
+    }
+
+    .qr-modal-close {
+        top: 8px;
+        right: 8px;
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+}
+
+/* ============================================ */
+/* ===== SOCIAL QR CARDS - RESPONSIVE ===== */
+/* ============================================ */
+
+/* ===== تابلت ===== */
+@media (max-width: 1023px) {
+    .social-qr-section {
+        padding: 25px 0 40px 0;
+    }
+
+    .qr-container {
+        gap: 30px;
+    }
+
+    .qr-card {
+        padding: 20px 24px 24px;
+        min-width: 160px;
+        border-radius: 18px;
+    }
+
+    .qr-code-box {
+        width: 130px;
+        height: 130px;
+        border-radius: 14px;
+    }
+
+    .qr-label {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .qr-handle {
+        font-size: 13px;
+    }
+
+    .qr-overlay span {
+        font-size: 40px;
+    }
+}
+
+/* ===== موبايل كبير ===== */
+@media (max-width: 767px) {
+    .social-qr-section {
+        padding: 20px 0 30px 0;
+    }
+
+    .qr-container {
+        gap: 16px;
+    }
+
+    .qr-card {
+        padding: 16px 18px 20px;
+        min-width: 120px;
+        flex: 1;
+        max-width: 160px;
+        border-radius: 16px;
+        gap: 8px;
+    }
+
+    .qr-card:hover {
+        transform: translateY(-6px) scale(1.02);
+    }
+
+    .qr-code-box {
+        width: 100px;
+        height: 100px;
+        border-radius: 12px;
+    }
+
+    .qr-image {
+        padding: 8px;
+    }
+
+    .qr-overlay span {
+        font-size: 30px;
+    }
+
+    .qr-label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        margin-top: 2px;
+    }
+
+    .qr-handle {
+        font-size: 11px;
+    }
+}
+
+/* ===== موبايل صغير ===== */
+@media (max-width: 479px) {
+    .social-qr-section {
+        padding: 15px 0 24px 0;
+    }
+
+    .qr-container {
+        gap: 12px;
+    }
+
+    .qr-card {
+        padding: 12px 14px 16px;
+        min-width: 90px;
+        max-width: 140px;
+        border-radius: 14px;
+        gap: 6px;
+    }
+
+    .qr-code-box {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+    }
+
+    .qr-image {
+        padding: 6px;
+    }
+
+    .qr-overlay span {
+        font-size: 24px;
+    }
+
+    .qr-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .qr-handle {
+        font-size: 10px;
+    }
+}
+
+/* ===== موبايل صغير جداً ===== */
+@media (max-width: 359px) {
+    .qr-container {
+        gap: 8px;
+    }
+
+    .qr-card {
+        padding: 10px 10px 14px;
+        min-width: 70px;
+        max-width: 110px;
+        border-radius: 12px;
+    }
+
+    .qr-code-box {
+        width: 65px;
+        height: 65px;
+        border-radius: 8px;
+    }
+
+    .qr-image {
+        padding: 4px;
+    }
+
+    .qr-overlay span {
+        font-size: 18px;
+    }
+
+    .qr-label {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .qr-handle {
+        font-size: 8px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- ===== Custom Cursor ===== -->
+    <div id="custom-cursor">
+        <div class="dot"></div>
+    </div>
+
+    <!-- ===== Canvas Background ===== -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- ===== Floating Shapes ===== -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== HEADER ===== -->
+    <!-- ============================================ -->
+    <header class="header container">
+        <a href="#" class="logo">Bassant <span>✦</span> Magdy</a>
+        <nav class="nav-links">
+            <a href="#" class="active">WORK</a>
+            <a href="service.html">SERVICES</a>
+            <a href="reel.html">REEL</a>
+        </nav>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- ===== SOCIAL QR CODES ===== -->
+    <!-- ============================================ -->
+    <!-- ===== SOCIAL QR CODES ===== -->
+<section class="social-qr-section">
+    <div class="qr-container">
+        <!-- Instagram QR -->
+        <div class="qr-card" id="instagramQR">
+            <div class="qr-code-box">
+                <img src="images/qr-instagram.png" alt="Instagram QR" class="qr-image">
+                <div class="qr-overlay">
+                    <span>📸</span>
+                </div>
+            </div>
+            <span class="qr-label">Instagram</span>
+            <span class="qr-handle">@bassant_magdy</span>
+        </div>
+
+        <!-- TikTok QR -->
+        <div class="qr-card" id="tiktokQR">
+            <div class="qr-code-box">
+                <img src="images/qr-tiktok.png" alt="TikTok QR" class="qr-image">
+                <div class="qr-overlay">
+                    <span>🎵</span>
+                </div>
+            </div>
+            <span class="qr-label">TikTok</span>
+            <span class="qr-handle">@bassant_magdy</span>
+        </div>
+    </div>
+</section>
+
+    <!-- ============================================ -->
+    <!-- ===== HERO ===== -->
+    <!-- ============================================ -->
+    <section class="hero container">
+        <div class="hero-content">
+            <div class="hero-badge">✦ Motion Designer</div>
+            <h1 class="hero-title">
+                Creating Visual<br>
+                <span class="highlight">Magic</span> Every Day
+            </h1>
+            <p class="hero-subtitle">CINEMATIC • VIRAL • CREATIVE</p>
+            <div class="hero-buttons">
+                <a href="#work" class="btn-primary">✦ VIEW MY WORK</a>
+                <a href="reel.html" class="btn-secondary">▶ WATCH REEL</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="30">0</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-label">M+ Views</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-label">Brands</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="phone-mockup">
+                <div class="phone-glow"></div>
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <img src="/images/WhatsApp Image 2026-06-30 at 6.20.57 PM.jpeg" alt="Preview">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ===== WORK SECTION ===== -->
+    <!-- ============================================ -->
+    <section id="work" class="container">
+        <h2 class="section-title">Featured <span>Work</span></h2>
+
+        <div class="bento-grid">
+            <!-- Item 1 -->
+            <div class="bento-item item-1" onclick="openModal('4.mp4', 'CINEMATIC REEL', 'Beauty Campaign • 4K', '#FASHION')">
+                <video autoplay loop muted playsinline>
+                    <source src="videos/4.mp4" type="video/mp4">
+                </video>
+                <div class="overlay">
+                    <span class="tag">#FASHION</span>
+                    <div class="item-title">CINEMATIC REEL</div>
+                    <div class="item-sub">Beauty Campaign • 4K</div>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="bento-item item-2" onclick="openModal('3.mp4', 'TIKTOK REMIX', 'Viral Cut • 15s', '#BEAUTY')">
+                <video autoplay loop muted playsinline>
+                    <source src="videos/3.mp4" type="video/mp4">
+                </video>
+                <div class="overlay">
+                    <span class="tag">#BEAUTY</span>
+                    <div class="item-title">TIKTOK REMIX</div>
+                    <div class="item-sub">Viral Cut • 15s</div>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="bento-item item-3" onclick="openModal('2.mp4', 'VLOG DIARY', 'Travel • Story', '#LIFESTYLE')">
+                <video autoplay loop muted playsinline>
+                    <source src="videos/2.mp4" type="video/mp4">
+                </video>
+                <div class="overlay">
+                    <span class="tag">#LIFESTYLE</span>
+                    <div class="item-title">VLOG DIARY</div>
+                    <div class="item-sub">Travel • Story</div>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="bento-item item-4" onclick="openModal('1.mp4', 'COLOR GRADING', 'Davinci Resolve • Before/After', '#TECH')">
+                <video autoplay loop muted playsinline>
+                    <source src="videos/1.mp4" type="video/mp4">
+                </video>
+                <div class="overlay">
+                    <span class="tag">#TECH</span>
+                    <div class="item-title">COLOR GRADING</div>
+                    <div class="item-sub">Davinci Resolve • Before/After</div>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ===== TOOLS ===== -->
+    <!-- ============================================ -->
+    <div class="container">
+        <div class="tools">
+            <div class="tool">
+                <div class="icon">🎬</div>
+                <span>Premiere Pro</span>
+            </div>
+            <div class="tool">
+                <div class="icon">🎨</div>
+                <span>Davinci Resolve</span>
+            </div>
+            <div class="tool">
+                <div class="icon">📱</div>
+                <span>After Effects</span>
+            </div>
+            <div class="tool">
+                <div class="icon">🎵</div>
+                <span>Sound Design</span>
+            </div>
+            <div class="tool">
+                <div class="icon">✨</div>
+                <span>Color Grading</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== CTA ===== -->
+    <!-- ============================================ -->
+    <section class="cta container">
+        <h2>Ready to <span>Work</span> Together?</h2>
+        <p>Let's create something amazing • 30+ brands trust me</p>
+        <a href="#" class="btn-primary">✦ START YOUR PROJECT</a>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ===== MODAL ===== -->
+    <!-- ============================================ -->
+    <div class="modal-overlay" id="videoModal" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <video id="modalVideo" controls>
+                <source src="" type="video/mp4">
+            </video>
+            <div class="modal-info">
+                <span class="modal-tag" id="modalTag">#TAG</span>
+                <h3 id="modalTitle">VIDEO TITLE</h3>
+                <p id="modalSubtitle">Video description</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+<!-- ===== QR MODAL ===== -->
+<!-- ============================================ -->
+<div class="qr-modal-overlay" id="qrModal" onclick="closeQRModalOutside(event)">
+    <div class="qr-modal-content">
+        <button class="qr-modal-close" onclick="closeQRModal()">✕</button>
+        
+        <div class="qr-modal-body">
+            <div class="qr-modal-image-wrapper">
+                <img src="" alt="QR Code" id="qrModalImage" class="qr-modal-image">
+                <div class="qr-modal-glow"></div>
+            </div>
+            
+            <div class="qr-modal-info">
+                <span class="qr-modal-platform" id="qrModalPlatform">📸 Instagram</span>
+                <h3 id="qrModalTitle">@bassant_magdy</h3>
+                <p id="qrModalDesc">Scan the QR code or click the button below</p>
+                <a href="#" target="_blank" id="qrModalLink" class="qr-modal-btn">
+                    🔗 Open Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- ============================================ -->
+    <!-- ===== SCRIPTS ===== -->
+    <!-- ============================================ -->
+    <script>
+        // ==========================================
+        // CUSTOM CURSOR
+        // ==========================================
+        const cursor = document.getElementById('custom-cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.addEventListener('mouseenter', () => {
+            cursor.style.opacity = '1';
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursor.style.opacity = '0';
+        });
+
+        // ==========================================
+        // BACKGROUND ANIMATION - CANVAS
+        // ==========================================
+        console.log('🔥 Starting background animation...');
+
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const particles = [];
+        const COUNT = 100;
+        const COLORS = ['#FF5E7E', '#A78BFA', '#F472B6', '#C4B5FD', '#FF8A9B'];
+
+        let mouseX = -1000;
+        let mouseY = -1000;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        for (let i = 0; i < COUNT; i++) {
+            particles.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: Math.random() * 3 + 0.5,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                opacity: Math.random() * 0.5 + 0.3
+            });
+        }
+
+        function animate() {
+            ctx.fillStyle = '#0B0A0C';
+            ctx.fillRect(0, 0, W, H);
+
+            particles.forEach((p, i) => {
+                const dx = p.x - mouseX;
+                const dy = p.y - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist < 150) {
+                    const angle = Math.atan2(dy, dx);
+                    const force = (150 - dist) / 150;
+                    p.x += Math.cos(angle) * force * 1.5;
+                    p.y += Math.sin(angle) * force * 1.5;
+                }
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0) p.x = W;
+                if (p.x > W) p.x = 0;
+                if (p.y < 0) p.y = H;
+                if (p.y > H) p.y = 0;
+
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = 20;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.opacity;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 1;
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx2 = p.x - particles[j].x;
+                    const dy2 = p.y - particles[j].y;
+                    const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+
+                    if (dist2 < 150) {
+                        const opacity = 1 - (dist2 / 150);
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+
+                        const grad = ctx.createLinearGradient(p.x, p.y, particles[j].x, particles[j].y);
+                        grad.addColorStop(0, p.color);
+                        grad.addColorStop(1, particles[j].color);
+
+                        ctx.strokeStyle = grad;
+                        ctx.globalAlpha = opacity * 0.25;
+                        ctx.lineWidth = 0.7;
+                        ctx.stroke();
+                        ctx.globalAlpha = 1;
+                    }
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            resize();
+            particles.forEach(p => {
+                p.x = Math.random() * W;
+                p.y = Math.random() * H;
+            });
+        });
+
+        console.log('✅ Background animation RUNNING!');
+
+        // ==========================================
+        // COUNTER ANIMATION
+        // ==========================================
+        const counters = document.querySelectorAll('.stat-number');
+
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    let current = 0;
+                    const increment = target / 40;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        entry.target.textContent = Math.floor(current) + (target > 20 ? '+' : '');
+                    }, 30);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+
+        // ==========================================
+        // MODAL FUNCTIONS
+        // ==========================================
+        function openModal(videoSrc, title, subtitle, tag) {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+            const titleEl = document.getElementById('modalTitle');
+            const subtitleEl = document.getElementById('modalSubtitle');
+            const tagEl = document.getElementById('modalTag');
+
+            if (!modal || !video) return;
+
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+
+            video.src = 'videos/' + videoSrc;
+            video.controls = true;
+            video.load();
+
+            setTimeout(() => {
+                video.play().catch(() => {});
+            }, 300);
+
+            if (titleEl) titleEl.textContent = title;
+            if (subtitleEl) subtitleEl.textContent = subtitle;
+            if (tagEl) tagEl.textContent = tag;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+
+            if (video) {
+                video.pause();
+                video.currentTime = 0;
+            }
+
+            if (modal) {
+                modal.classList.remove('active');
+            }
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOutside(event) {
+            if (event.target === event.currentTarget) {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeModal();
+        });
+
+        // ==========================================
+        // PARALLAX ON SCROLL
+        // ==========================================
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-visual');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.05}px)`;
+            }
+        });
+
+        console.log('🔥 Bassant Magdy Portfolio Loaded!');
+
+   // ==========================================
+// QR MODAL FUNCTIONS
+// ==========================================
+function openQRModal(qrImage, platform, handle, link) {
+    const modal = document.getElementById('qrModal');
+    const image = document.getElementById('qrModalImage');
+    const platformEl = document.getElementById('qrModalPlatform');
+    const titleEl = document.getElementById('qrModalTitle');
+    const linkEl = document.getElementById('qrModalLink');
+
+    if (!modal) return;
+
+    // Set content
+    image.src = qrImage;
+    platformEl.textContent = platform;
+    titleEl.textContent = handle;
+    linkEl.href = link;
+
+    // Show modal
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    // Show cursor inside modal
+    document.getElementById('custom-cursor').style.display = 'none';
+}
+
+function closeQRModal() {
+    const modal = document.getElementById('qrModal');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+    document.body.style.overflow = '';
+    
+    // Show cursor again
+    document.getElementById('custom-cursor').style.display = 'block';
+}
+
+function closeQRModalOutside(event) {
+    if (event.target === event.currentTarget) {
+        closeQRModal();
+    }
+}
+
+// ==========================================
+// QR CARD CLICK EVENTS
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Instagram QR
+    const instagramCard = document.getElementById('instagramQR');
+    if (instagramCard) {
+        instagramCard.addEventListener('click', function(e) {
+            e.stopPropagation();
+            openQRModal(
+                'images/qr-instagram.png',
+                '📸 Instagram',
+                '@bassant_magdy',
+                'https://www.instagram.com/bassanttmagdyy_?igsh=MXJqYWNkNm50MHVxYw%3D%3D&utm_source=qr'
+            );
+        });
+    }
+
+    // TikTok QR
+    const tiktokCard = document.getElementById('tiktokQR');
+    if (tiktokCard) {
+        tiktokCard.addEventListener('click', function(e) {
+            e.stopPropagation();
+            openQRModal(
+                'images/qr-tiktok.png',
+                '🎵 TikTok',
+                '@bassant_magdy',
+                'https://www.tiktok.com/@bassantmagdy34?_r=1&_t=ZS-97e5eCTuNAy'
+            );
+        });
+    }
+});
+
+// ==========================================
+// ESCAPE TO CLOSE QR MODAL
+// ==========================================
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        const modal = document.getElementById('qrModal');
+        if (modal && modal.classList.contains('active')) {
+            closeQRModal();
+        }
+    }
+});
+    </script>
+
+</body>
+</html>

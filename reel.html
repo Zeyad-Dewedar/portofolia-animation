@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reel - Bassant Magdy</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================ */
+        /* ===== RESET & BASE ===== */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0B0A0C;
+            color: #F9F6F0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ============================================ */
+        /* ===== CUSTOM CURSOR ===== */
+        /* ============================================ */
+        #custom-cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #FF5E7E;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 30px rgba(255, 94, 126, 0.3);
+        }
+
+        #custom-cursor .dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            background: #FF5E7E;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 94, 126, 0.5);
+        }
+
+        #custom-cursor.hover {
+            width: 50px;
+            height: 50px;
+            border-color: rgba(255, 94, 126, 0.6);
+            box-shadow: 0 0 60px rgba(255, 94, 126, 0.2);
+        }
+
+        #custom-cursor.hover .dot {
+            width: 10px;
+            height: 10px;
+        }
+
+        /* ============================================ */
+        /* ===== CANVAS BACKGROUND ===== */
+        /* ============================================ */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ============================================ */
+        /* ===== FLOATING SHAPES ===== */
+        /* ============================================ */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.04;
+            animation: floatShape 25s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #FF5E7E, transparent);
+            top: -10%;
+            right: -5%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #A78BFA, transparent);
+            bottom: -10%;
+            left: -5%;
+            animation-delay: -7s;
+        }
+
+        .shape:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #F472B6, transparent);
+            top: 50%;
+            left: 50%;
+            animation-delay: -14s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.04;
+            }
+            25% {
+                transform: translate(80px, -80px) scale(1.2);
+                opacity: 0.07;
+            }
+            50% {
+                transform: translate(-60px, 60px) scale(0.9);
+                opacity: 0.02;
+            }
+            75% {
+                transform: translate(60px, 40px) scale(1.1);
+                opacity: 0.06;
+            }
+        }
+
+        /* ============================================ */
+        /* ===== CONTAINER ===== */
+        /* ============================================ */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================ */
+        /* ===== HEADER ===== */
+        /* ============================================ */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 10;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            letter-spacing: 4px;
+            color: #F9F6F0;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #FF5E7E, #A78BFA);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .logo:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .logo span {
+            color: #FF5E7E;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #FF5E7E, #A78BFA);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a.active::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #FF5E7E;
+        }
+
+        /* ============================================ */
+        /* ===== REEL HERO ===== */
+        /* ============================================ */
+        .reel-hero {
+            text-align: center;
+            padding: 30px 0 50px 0;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .reel-hero .badge {
+            display: inline-block;
+            padding: 10px 30px;
+            background: linear-gradient(135deg, rgba(255, 94, 126, 0.1), rgba(167, 139, 250, 0.1));
+            border: 1px solid rgba(255, 94, 126, 0.15);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #FF5E7E;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .reel-hero .badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 94, 126, 0.08), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 4s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        .reel-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #F9F6F0, #FF5E7E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reel-hero h1 .highlight {
+            background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reel-hero p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 18px;
+            letter-spacing: 4px;
+            margin-top: 12px;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ============================================ */
+        /* ===== REEL GRID - PREMIUM ===== */
+        /* ============================================ */
+        .reel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+
+        .reel-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4 / 5;
+            background: #1A181B;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            animation: cardReveal 0.8s ease forwards;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .reel-card:nth-child(1) { animation-delay: 0.05s; }
+        .reel-card:nth-child(2) { animation-delay: 0.12s; }
+        .reel-card:nth-child(3) { animation-delay: 0.19s; }
+        .reel-card:nth-child(4) { animation-delay: 0.26s; }
+        .reel-card:nth-child(5) { animation-delay: 0.33s; }
+        .reel-card:nth-child(6) { animation-delay: 0.40s; }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(60px) scale(0.95) rotateX(5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0deg);
+            }
+        }
+
+        .reel-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, rgba(255, 94, 126, 0.1), rgba(167, 139, 250, 0.1));
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: -1;
+        }
+
+        .reel-card:hover::before {
+            opacity: 1;
+        }
+
+        .reel-card:hover {
+            transform: translateY(-16px) scale(1.03) rotateY(2deg);
+            border-color: rgba(255, 94, 126, 0.25);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(255, 94, 126, 0.05);
+        }
+
+        .reel-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .reel-card:hover video {
+            transform: scale(1.08);
+        }
+
+        /* ===== Glow Border Effect ===== */
+        .reel-card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, #FF5E7E, #A78BFA, #FF5E7E);
+            background-size: 300% 300%;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: -1;
+            animation: glowRotate 3s linear infinite;
+        }
+
+        .reel-card:hover::after {
+            opacity: 0.3;
+        }
+
+        @keyframes glowRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== Overlay ===== */
+        .reel-card .reel-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 10, 12, 0.95) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px 28px;
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .reel-card:hover .reel-card-overlay {
+            opacity: 1;
+        }
+
+        /* ===== Play Button ===== */
+        .reel-card .reel-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 94, 126, 0.92);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #0B0A0C;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 80px rgba(255, 94, 126, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .reel-card:hover .reel-play-btn {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .reel-card .reel-play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.12);
+            background: #FF5E7E;
+            box-shadow: 0 0 100px rgba(255, 94, 126, 0.5);
+        }
+
+        /* ===== Card Info ===== */
+        .reel-card .reel-card-info h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #F9F6F0;
+            transform: translateY(24px);
+            transition: transform 0.5s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .reel-card .reel-card-info .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #FF5E7E;
+            background: rgba(255, 94, 126, 0.15);
+            padding: 4px 18px;
+            border-radius: 100px;
+            margin-top: 6px;
+            transform: translateY(24px);
+            transition: transform 0.5s ease 0.05s;
+            border: 1px solid rgba(255, 94, 126, 0.1);
+        }
+
+        .reel-card .reel-card-info .duration {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: 4px;
+            transform: translateY(24px);
+            transition: transform 0.5s ease 0.1s;
+        }
+
+        .reel-card:hover .reel-card-info h3,
+        .reel-card:hover .reel-card-info .tag,
+        .reel-card:hover .reel-card-info .duration {
+            transform: translateY(0);
+        }
+
+        /* ============================================ */
+        /* ===== REEL FOOTER ===== */
+        /* ============================================ */
+        .reel-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            flex-wrap: wrap;
+            gap: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease 0.5s forwards;
+        }
+
+        .reel-footer .stats {
+            display: flex;
+            gap: 50px;
+        }
+
+        .reel-footer .stats div {
+            text-align: center;
+        }
+
+        .reel-footer .stats .number {
+            font-size: 34px;
+            font-weight: 700;
+            color: #FF5E7E;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .reel-footer .stats .label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .reel-watch-btn {
+            padding: 18px 56px;
+            background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+            border: none;
+            border-radius: 100px;
+            color: #0B0A0C;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 50px rgba(255, 94, 126, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reel-watch-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(45deg) translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+
+        .reel-watch-btn:hover::before {
+            transform: rotate(45deg) translateX(100%);
+        }
+
+        .reel-watch-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 0 80px rgba(255, 94, 126, 0.4);
+        }
+
+        /* ============================================ */
+        /* ===== MODAL ===== */
+        /* ============================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(30px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 40px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            background: #0B0A0C;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: modalPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8), 0 0 100px rgba(255, 94, 126, 0.05);
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotate(-3deg) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg) translateY(0);
+            }
+        }
+
+        .modal-content video {
+            width: 100%;
+            max-height: 80vh;
+            display: block;
+            background: #000;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 94, 126, 0.15);
+            color: #FF5E7E;
+            transform: rotate(90deg) scale(1.1);
+            border-color: #FF5E7E;
+        }
+
+        .modal-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 50px 30px 28px;
+            background: linear-gradient(to top, rgba(11, 10, 12, 0.98), transparent);
+            color: #F9F6F0;
+        }
+
+        .modal-title h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .modal-title p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        .modal-title .modal-tag {
+            display: inline-block;
+            background: rgba(255, 94, 126, 0.15);
+            padding: 4px 16px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #FF5E7E;
+            border: 1px solid rgba(255, 94, 126, 0.1);
+            margin-bottom: 8px;
+        }
+
+        /* ============================================ */
+        /* ===== ANIMATIONS ===== */
+        /* ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================ */
+        /* ===== SCROLLBAR ===== */
+        /* ============================================ */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0A0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #FF5E7E, #A78BFA);
+            border-radius: 4px;
+        }
+
+      /* ============================================ */
+/* ===== RESPONSIVE - REEL PAGE ===== */
+/* ============================================ */
+
+/* ===== شاشات كبيرة (1200px+) ===== */
+@media (min-width: 1200px) {
+    .reel-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .reel-card {
+        aspect-ratio: 4 / 5;
+    }
+
+    .reel-hero h1 {
+        font-size: 64px;
+    }
+
+    .reel-footer .stats {
+        gap: 60px;
+    }
+
+    .reel-footer .stats .number {
+        font-size: 34px;
+    }
+}
+
+/* ===== لاب توب / شاشات متوسطة (1024px - 1199px) ===== */
+@media (max-width: 1199px) {
+    .reel-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
+
+    .reel-card {
+        aspect-ratio: 4 / 5;
+    }
+
+    .reel-hero h1 {
+        font-size: 52px;
+    }
+
+    .reel-footer .stats {
+        gap: 40px;
+    }
+
+    .reel-footer .stats .number {
+        font-size: 30px;
+    }
+}
+
+/* ===== تابلت / شاشات صغيرة (768px - 1023px) ===== */
+@media (max-width: 1023px) {
+    #custom-cursor {
+        display: none;
+    }
+
+    body {
+        padding: 0;
+    }
+
+    .container {
+        padding: 0 30px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* ===== Header ===== */
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 24px 0;
+        margin-bottom: 30px;
+    }
+
+    .logo {
+        font-size: 24px;
+        letter-spacing: 3px;
+    }
+
+    .nav-links {
+        gap: 20px;
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+
+    /* ===== Reel Hero ===== */
+    .reel-hero {
+        padding: 20px 0 35px 0;
+    }
+
+    .reel-hero .badge {
+        font-size: 12px;
+        padding: 8px 24px;
+        letter-spacing: 2px;
+    }
+
+    .reel-hero h1 {
+        font-size: 42px;
+        letter-spacing: 3px;
+    }
+
+    .reel-hero p {
+        font-size: 15px;
+        letter-spacing: 2px;
+        padding: 0 15px;
+    }
+
+    /* ===== Reel Grid ===== */
+    .reel-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-bottom: 40px;
+    }
+
+    .reel-card {
+        aspect-ratio: 4 / 5;
+        border-radius: 20px;
+    }
+
+    .reel-card:hover {
+        transform: translateY(-10px) scale(1.02);
+    }
+
+    .reel-card .reel-play-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .reel-card .reel-card-overlay {
+        padding: 24px 20px;
+    }
+
+    .reel-card .reel-card-info h3 {
+        font-size: 16px;
+        transform: translateY(18px);
+    }
+
+    .reel-card .reel-card-info .tag {
+        font-size: 10px;
+        padding: 3px 14px;
+        transform: translateY(18px);
+    }
+
+    .reel-card .reel-card-info .duration {
+        font-size: 11px;
+        transform: translateY(18px);
+    }
+
+    /* ===== Reel Footer ===== */
+    .reel-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding-top: 24px;
+    }
+
+    .reel-footer .stats {
+        gap: 40px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .reel-footer .stats .number {
+        font-size: 28px;
+    }
+
+    .reel-footer .stats .label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .reel-watch-btn {
+        padding: 16px 44px;
+        font-size: 14px;
+        width: auto;
+        min-width: 200px;
+        justify-content: center;
+    }
+
+    /* ===== Modal ===== */
+    .modal-overlay {
+        padding: 20px;
+    }
+
+    .modal-content {
+        border-radius: 20px;
+        max-height: 92vh;
+        max-width: 800px;
+    }
+
+    .modal-content video {
+        max-height: 75vh;
+    }
+
+    .modal-close {
+        top: 14px;
+        right: 14px;
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    .modal-title {
+        padding: 32px 24px 22px;
+    }
+
+    .modal-title h3 {
+        font-size: 20px;
+    }
+
+    .modal-title p {
+        font-size: 13px;
+    }
+
+    .modal-title .modal-tag {
+        font-size: 10px;
+        padding: 3px 14px;
+    }
+}
+
+/* ===== موبايل كبير (480px - 767px) ===== */
+@media (max-width: 767px) {
+    #custom-cursor {
+        display: none;
+    }
+
+    body {
+        padding: 0;
+    }
+
+    .container {
+        padding: 0 16px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* ===== Header ===== */
+    .header {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 18px 0;
+        margin-bottom: 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+        letter-spacing: 2.5px;
+    }
+
+    .nav-links {
+        gap: 14px;
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+
+    /* ===== Reel Hero ===== */
+    .reel-hero {
+        padding: 15px 0 25px 0;
+    }
+
+    .reel-hero .badge {
+        font-size: 10px;
+        padding: 6px 18px;
+        letter-spacing: 1.5px;
+    }
+
+    .reel-hero h1 {
+        font-size: 30px;
+        letter-spacing: 2px;
+    }
+
+    .reel-hero p {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        padding: 0 10px;
+    }
+
+    /* ===== Reel Grid ===== */
+    .reel-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .reel-card {
+        aspect-ratio: 3 / 4;
+        border-radius: 16px;
+    }
+
+    .reel-card:hover {
+        transform: translateY(-6px) scale(1.01);
+    }
+
+    .reel-card .reel-play-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .reel-card .reel-card-overlay {
+        padding: 18px 14px;
+    }
+
+    .reel-card .reel-card-info h3 {
+        font-size: 14px;
+        transform: translateY(14px);
+    }
+
+    .reel-card .reel-card-info .tag {
+        font-size: 9px;
+        padding: 3px 12px;
+        transform: translateY(14px);
+    }
+
+    .reel-card .reel-card-info .duration {
+        font-size: 10px;
+        transform: translateY(14px);
+    }
+
+    /* ===== Reel Footer ===== */
+    .reel-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding-top: 18px;
+    }
+
+    .reel-footer .stats {
+        gap: 28px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .reel-footer .stats .number {
+        font-size: 24px;
+    }
+
+    .reel-footer .stats .label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .reel-watch-btn {
+        padding: 14px 36px;
+        font-size: 13px;
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+
+    /* ===== Modal ===== */
+    .modal-overlay {
+        padding: 12px;
+    }
+
+    .modal-content {
+        border-radius: 16px;
+        max-height: 95vh;
+        max-width: 100%;
+    }
+
+    .modal-content video {
+        max-height: 70vh;
+    }
+
+    .modal-close {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .modal-title {
+        padding: 24px 16px 18px;
+    }
+
+    .modal-title h3 {
+        font-size: 17px;
+    }
+
+    .modal-title p {
+        font-size: 12px;
+    }
+
+    .modal-title .modal-tag {
+        font-size: 9px;
+        padding: 3px 12px;
+    }
+}
+
+/* ===== موبايل صغير (تحت 480px) ===== */
+@media (max-width: 479px) {
+    .container {
+        padding: 0 12px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    .nav-links {
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .reel-hero {
+        padding: 10px 0 20px 0;
+    }
+
+    .reel-hero .badge {
+        font-size: 9px;
+        padding: 4px 14px;
+        letter-spacing: 1px;
+    }
+
+    .reel-hero h1 {
+        font-size: 24px;
+        letter-spacing: 1.5px;
+    }
+
+    .reel-hero p {
+        font-size: 12px;
+        letter-spacing: 1px;
+        padding: 0 5px;
+    }
+
+    .reel-grid {
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .reel-card {
+        border-radius: 14px;
+        aspect-ratio: 2 / 3;
+    }
+
+    .reel-card .reel-card-overlay {
+        padding: 12px 10px;
+    }
+
+    .reel-card .reel-card-info h3 {
+        font-size: 12px;
+    }
+
+    .reel-card .reel-card-info .tag {
+        font-size: 8px;
+        padding: 2px 10px;
+    }
+
+    .reel-card .reel-card-info .duration {
+        font-size: 9px;
+    }
+
+    .reel-card .reel-play-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .reel-footer {
+        gap: 16px;
+        padding-top: 16px;
+    }
+
+    .reel-footer .stats {
+        gap: 20px;
+    }
+
+    .reel-footer .stats .number {
+        font-size: 20px;
+    }
+
+    .reel-footer .stats .label {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    .reel-watch-btn {
+        padding: 12px 24px;
+        font-size: 12px;
+        max-width: 220px;
+    }
+
+    .modal-overlay {
+        padding: 8px;
+    }
+
+    .modal-content {
+        border-radius: 14px;
+    }
+
+    .modal-content video {
+        max-height: 60vh;
+    }
+
+    .modal-close {
+        top: 10px;
+        right: 10px;
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .modal-title {
+        padding: 18px 14px 14px;
+    }
+
+    .modal-title h3 {
+        font-size: 15px;
+    }
+
+    .modal-title p {
+        font-size: 11px;
+    }
+
+    .modal-title .modal-tag {
+        font-size: 8px;
+        padding: 2px 10px;
+    }
+}
+
+/* ===== موبايل صغير جداً (تحت 360px) ===== */
+@media (max-width: 359px) {
+    .container {
+        padding: 0 8px;
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+    .logo {
+        font-size: 15px;
+        letter-spacing: 1.5px;
+    }
+
+    .nav-links {
+        gap: 8px;
+        font-size: 10px;
+    }
+
+    .reel-hero h1 {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    .reel-hero p {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+    .reel-grid {
+        gap: 6px;
+    }
+
+    .reel-card {
+        border-radius: 12px;
+        aspect-ratio: 2 / 3;
+    }
+
+    .reel-card .reel-card-overlay {
+        padding: 10px 8px;
+    }
+
+    .reel-card .reel-card-info h3 {
+        font-size: 11px;
+    }
+
+    .reel-card .reel-card-info .tag {
+        font-size: 7px;
+        padding: 2px 8px;
+    }
+
+    .reel-card .reel-card-info .duration {
+        font-size: 8px;
+    }
+
+    .reel-card .reel-play-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .reel-footer .stats {
+        gap: 16px;
+    }
+
+    .reel-footer .stats .number {
+        font-size: 18px;
+    }
+
+    .reel-footer .stats .label {
+        font-size: 8px;
+    }
+
+    .reel-watch-btn {
+        padding: 10px 18px;
+        font-size: 11px;
+        max-width: 180px;
+    }
+
+    .modal-title h3 {
+        font-size: 13px;
+    }
+
+    .modal-title p {
+        font-size: 10px;
+    }
+}
+
+/* ===== تحسينات إضافية ===== */
+/* ===== Hover على الموبايل ===== */
+@media (max-width: 767px) {
+    .reel-card .reel-card-overlay {
+        background: linear-gradient(to top, rgba(11, 10, 12, 0.95) 0%, transparent 40%);
+    }
+
+    .reel-card:hover .reel-card-overlay {
+        opacity: 1;
+    }
+
+    /* زر التشغيل يظهر بشكل أخف على الموبايل */
+    .reel-card .reel-play-btn {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    .reel-card:hover .reel-play-btn {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* ===== تحسين الـ Modal على الموبايل ===== */
+@media (max-width: 767px) {
+    .modal-overlay {
+        backdrop-filter: blur(10px);
+        background: rgba(0, 0, 0, 0.92);
+    }
+
+    .modal-content {
+        border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .modal-close {
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .modal-title {
+        background: linear-gradient(to top, rgba(11, 10, 12, 0.98), transparent);
+    }
+}
+
+/* ===== تحسين الـ Footer ===== */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .reel-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .reel-footer .stats {
+        gap: 35px;
+    }
+}
+
+/* ===== تحسين زر Watch All على الموبايل ===== */
+@media (max-width: 767px) {
+    .reel-watch-btn {
+        margin: 0 auto;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- ===== Custom Cursor ===== -->
+    <div id="custom-cursor">
+        <div class="dot"></div>
+    </div>
+
+    <!-- ===== Canvas Background ===== -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- ===== Floating Shapes ===== -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== HEADER ===== -->
+    <!-- ============================================ -->
+    <header class="header container">
+        <a href="index.html" class="logo">Bassant <span>✦</span> Magdy</a>
+        <nav class="nav-links">
+            <a href="index.html">WORK</a>
+            <a href="service.html">SERVICES</a>
+            <a href="#" class="active">REEL</a>
+        </nav>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- ===== REEL HERO ===== -->
+    <!-- ============================================ -->
+    <div class="reel-hero container">
+        <div class="badge">✦ Premium Showreel</div>
+        <h1>🎬 MY <span class="highlight">REEL</span></h1>
+        <p>Cinematic • Viral • Creative — Watch my best work</p>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== REEL GRID ===== -->
+    <!-- ============================================ -->
+    <div class="container">
+        <div class="reel-grid">
+            <!-- ===== فيديو 1 ===== -->
+            <div class="reel-card" onclick="openModal('6.mp4', 'CINEMATIC REEL', 'Beauty Campaign • 4K', '#FASHION')">
+                <video autoplay muted loop playsinline preload="metadata">
+                    <source src="videos/6.mp4" type="video/mp4">
+                </video>
+                <div class="reel-card-overlay">
+                    <div class="reel-play-btn">▶</div>
+                    <div class="reel-card-info">
+                        <h3>CINEMATIC REEL</h3>
+                        <span class="tag">#FASHION</span>
+                        <div class="duration">⏱ 4K • 60s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== فيديو 2 ===== -->
+            <div class="reel-card" onclick="openModal('5.mp4', 'TIKTOK REMIX', 'Viral Cut • 15s', '#BEAUTY')">
+                <video autoplay muted loop playsinline preload="metadata">
+                    <source src="videos/5.mp4" type="video/mp4">
+                </video>
+                <div class="reel-card-overlay">
+                    <div class="reel-play-btn">▶</div>
+                    <div class="reel-card-info">
+                        <h3>TIKTOK REMIX</h3>
+                        <span class="tag">#BEAUTY</span>
+                        <div class="duration">⏱ 15s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== فيديو 3 ===== -->
+            <div class="reel-card" onclick="openModal('4.mp4', 'VLOG DIARY', 'Travel • Story', '#LIFESTYLE')">
+                <video autoplay muted loop playsinline preload="metadata">
+                    <source src="videos/4.mp4" type="video/mp4">
+                </video>
+                <div class="reel-card-overlay">
+                    <div class="reel-play-btn">▶</div>
+                    <div class="reel-card-info">
+                        <h3>VLOG DIARY</h3>
+                        <span class="tag">#LIFESTYLE</span>
+                        <div class="duration">⏱ 3min</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== فيديو 4 ===== -->
+            <div class="reel-card" onclick="openModal('3.mp4', 'COLOR GRADING', 'Davinci Resolve • Before/After', '#TECH')">
+                <video autoplay muted loop playsinline preload="metadata">
+                    <source src="videos/3.mp4" type="video/mp4">
+                </video>
+                <div class="reel-card-overlay">
+                    <div class="reel-play-btn">▶</div>
+                    <div class="reel-card-info">
+                        <h3>COLOR GRADING</h3>
+                        <span class="tag">#TECH</span>
+                        <div class="duration">⏱ 45s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== فيديو 5 ===== -->
+            <div class="reel-card" onclick="openModal('2.mp4', 'BEAUTY CAMPAIGN', 'Glow Up • 60s', '#BEAUTY')">
+                <video autoplay muted loop playsinline preload="metadata">
+                    <source src="videos/2.mp4" type="video/mp4">
+                </video>
+                <div class="reel-card-overlay">
+                    <div class="reel-play-btn">▶</div>
+                    <div class="reel-card-info">
+                        <h3>BEAUTY CAMPAIGN</h3>
+                        <span class="tag">#BEAUTY</span>
+                        <div class="duration">⏱ 60s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== فيديو 6 ===== -->
+            <div class="reel-card" onclick="openModal('1.mp4', 'MUSIC VIDEO', 'Energy • 30s', '#MUSIC')">
+                <video autoplay muted loop playsinline preload="metadata">
+                    <source src="videos/1.mp4" type="video/mp4">
+                </video>
+                <div class="reel-card-overlay">
+                    <div class="reel-play-btn">▶</div>
+                    <div class="reel-card-info">
+                        <h3>MUSIC VIDEO</h3>
+                        <span class="tag">#MUSIC</span>
+                        <div class="duration">⏱ 30s</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== REEL FOOTER ===== -->
+    <!-- ============================================ -->
+    <div class="container">
+        <div class="reel-footer">
+            <div class="stats">
+                <div>
+                    <div class="number">12+</div>
+                    <div class="label">Projects</div>
+                </div>
+                <div>
+                    <div class="number">50M+</div>
+                    <div class="label">Views</div>
+                </div>
+                <div>
+                    <div class="number">30+</div>
+                    <div class="label">Brands</div>
+                </div>
+            </div>
+            <button class="reel-watch-btn" onclick="watchAll()">
+                <span>▶</span> WATCH ALL
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== MODAL ===== -->
+    <!-- ============================================ -->
+    <div class="modal-overlay" id="videoModal" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <video id="modalVideo" controls>
+                <source src="" type="video/mp4">
+            </video>
+            <div class="modal-title">
+                <span class="modal-tag" id="modalTag">#TAG</span>
+                <h3 id="modalTitle">VIDEO TITLE</h3>
+                <p id="modalSubtitle">Video description</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== SCRIPTS ===== -->
+    <!-- ============================================ -->
+    <script>
+        // ==========================================
+        // CUSTOM CURSOR - PREMIUM
+        // ==========================================
+        const cursor = document.getElementById('custom-cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('.reel-card, .reel-watch-btn, .nav-links a, .logo, .modal-close')
+            .forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+            });
+
+        document.addEventListener('mouseleave', () => cursor.style.opacity = '0');
+        document.addEventListener('mouseenter', () => cursor.style.opacity = '1');
+
+        // ==========================================
+        // BACKGROUND ANIMATION - CANVAS
+        // ==========================================
+        console.log('🔥 Starting background...');
+
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const particles = [];
+        const COUNT = 80;
+        const COLORS = ['#FF5E7E', '#A78BFA', '#F472B6', '#C4B5FD', '#FF8A9B'];
+
+        let mouseX = -1000,
+            mouseY = -1000;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        for (let i = 0; i < COUNT; i++) {
+            particles.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: Math.random() * 3 + 0.5,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                opacity: Math.random() * 0.5 + 0.3,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        function animate() {
+            ctx.fillStyle = '#0B0A0C';
+            ctx.fillRect(0, 0, W, H);
+
+            particles.forEach((p, i) => {
+                const dx = p.x - mouseX;
+                const dy = p.y - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist < 150) {
+                    const angle = Math.atan2(dy, dx);
+                    const force = (150 - dist) / 150;
+                    p.x += Math.cos(angle) * force * 1.8;
+                    p.y += Math.sin(angle) * force * 1.8;
+                }
+
+                p.x += p.vx + Math.sin(p.phase) * 0.1;
+                p.y += p.vy + Math.cos(p.phase) * 0.1;
+                p.phase += 0.02;
+
+                if (p.x < 0) p.x = W;
+                if (p.x > W) p.x = 0;
+                if (p.y < 0) p.y = H;
+                if (p.y > H) p.y = 0;
+
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = 25;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.opacity;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 1;
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx2 = p.x - particles[j].x;
+                    const dy2 = p.y - particles[j].y;
+                    const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+
+                    if (dist2 < 150) {
+                        const opacity = 1 - (dist2 / 150);
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+
+                        const grad = ctx.createLinearGradient(p.x, p.y, particles[j].x, particles[j].y);
+                        grad.addColorStop(0, p.color);
+                        grad.addColorStop(1, particles[j].color);
+
+                        ctx.strokeStyle = grad;
+                        ctx.globalAlpha = opacity * 0.15;
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                        ctx.globalAlpha = 1;
+                    }
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            resize();
+            particles.forEach(p => {
+                p.x = Math.random() * W;
+                p.y = Math.random() * H;
+            });
+        });
+
+        console.log('✅ Background running!');
+
+        // ==========================================
+        // MODAL FUNCTIONS
+        // ==========================================
+        function openModal(videoSrc, title, subtitle, tag) {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+            const titleEl = document.getElementById('modalTitle');
+            const subtitleEl = document.getElementById('modalSubtitle');
+            const tagEl = document.getElementById('modalTag');
+
+            if (!modal || !video) return;
+
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+
+            video.src = 'videos/' + videoSrc;
+            video.controls = true;
+            video.load();
+
+            setTimeout(() => {
+                video.play().catch(() => {});
+            }, 300);
+
+            if (titleEl) titleEl.textContent = title;
+            if (subtitleEl) subtitleEl.textContent = subtitle;
+            if (tagEl) tagEl.textContent = tag;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+
+            if (video) {
+                video.pause();
+                video.currentTime = 0;
+            }
+
+            if (modal) {
+                modal.classList.remove('active');
+            }
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOutside(event) {
+            if (event.target === event.currentTarget) {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeModal();
+        });
+
+        // ==========================================
+        // WATCH ALL
+        // ==========================================
+        function watchAll() {
+            openModal('6.mp4', 'CINEMATIC REEL', 'Beauty Campaign • 4K', '#FASHION');
+        }
+
+        // ==========================================
+        // HOVER VIDEO PLAY
+        // ==========================================
+        document.querySelectorAll('.reel-card').forEach(function(card) {
+            const video = card.querySelector('video');
+            card.addEventListener('mouseenter', function() {
+                if (video) {
+                    video.play().catch(function() {});
+                }
+            });
+            card.addEventListener('mouseleave', function() {
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                }
+            });
+        });
+
+        console.log('🔥 Premium Reel Page Loaded!');
+    </script>
+
+</body>
+</html>
